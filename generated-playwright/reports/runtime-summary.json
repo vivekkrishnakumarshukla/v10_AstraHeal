@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "current": {
+    "id": 9,
+    "ts": "2026-07-02T12:53:09.055401+00:00",
+    "epoch_ms": 1782996789055,
+    "stage": "distributed_execution",
+    "status": "ok",
+    "progress": 100,
+    "feature": "",
+    "source_type": "",
+    "message": "Local/VM parallel plan created: 2 executable tests/** script(s) split into 2 browser shard(s) using 1 test(s) per local browser instance. No worker VM/VDI agents are required.",
+    "details": {
+      "shards": 2,
+      "tests": 2,
+      "framework_report_folder": "/tmp/tmpllz9iz5z/.aiqa-history/reports",
+      "local_parallel_enabled": true
+    }
+  },
+  "event_count": 9,
+  "by_stage": {
+    "existing_framework": 4,
+    "existing_framework_deep_agents": 2,
+    "module2_existing_framework": 2,
+    "distributed_execution": 1
+  },
+  "by_status": {
+    "running": 2,
+    "done": 4,
+    "ok": 3
+  },
+  "recent_errors": [],
+  "slow_or_waiting_events": [],
+  "self_learning_suggestions": [],
+  "log_file": "/mnt/data/progress_fix_work/.qa-cache/runtime/runtime-events.jsonl",
+  "live_console_file": "/mnt/data/progress_fix_work/generated-playwright/reports/runtime-live-console.html",
+  "grafana_url": "http://localhost:3001",
+  "prometheus_targets_url": "http://localhost:9090/targets",
+  "local_metrics_url": "http://127.0.0.1:8080/metrics"
+}

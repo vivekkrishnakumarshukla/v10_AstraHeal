@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "stage": "agentic_multi_agent_framework_understanding_completed",
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "agents": {
+    "architecture_agent": "folder/file role mapping and POM layer detection",
+    "code_semantics_agent": "classes/functions/test titles/page routes/import graph",
+    "locator_strategy_agent": "locator style, brittle selectors, anti-patterns",
+    "aut_flow_agent": "AUT routes, business keywords, auth/session/API hints",
+    "safe_patch_scope_agent": "spec dependency chains and allowed patch candidates",
+    "memory_agent": "writes reusable understanding into project memory"
+  },
+  "inventory_summary": {
+    "total_files_scanned": 3,
+    "spec_count": 3,
+    "sample_specs": [
+      ".codex-backups/RTA/tests/ui/old.spec.ts",
+      "tests/api/customer.spec.ts",
+      "tests/ui/login.spec.ts"
+    ]
+  },
+  "folder_role_map": [
+    {
+      "folder": ".codex-backups",
+      "dominant_role": "spec",
+      "file_count": 1,
+      "role_counts": {
+        "spec": 1
+      },
+      "examples": [
+        ".codex-backups/RTA/tests/ui/old.spec.ts"
+      ]
+    },
+    {
+      "folder": "tests",
+      "dominant_role": "spec",
+      "file_count": 2,
+      "role_counts": {
+        "spec": 2
+      },
+      "examples": [
+        "tests/api/customer.spec.ts",
+        "tests/ui/login.spec.ts"
+      ]
+    }
+  ],
+  "file_profiles_sample": [
+    {
+      "file": ".codex-backups/RTA/tests/ui/old.spec.ts",
+      "kind": "spec",
+      "locator_counts": {
+        "getByRole": 0,
+        "getByTestId": 0,
+        "getByLabel": 0,
+        "getByText": 0,
+        "locator": 0,
+        "xpath": 0,
+        "css": 0
+      },
+      "anti_patterns": [],
+      "functions": [
+        "test"
+      ],
+      "classes": [],
+      "test_titles": [
+        "old"
+      ],
+      "page_routes": [],
+      "size": 24
+    },
+    {
+      "file": "tests/api/customer.spec.ts",
+      "kind": "spec",
+      "locator_counts": {
+        "getByRole": 0,
+        "getByTestId": 0,
+        "getByLabel": 0,
+        "getByText": 0,
+        "locator": 0,
+        "xpath": 0,
+        "css": 0
+      },
+      "anti_patterns": [
+        "test_skip_only_or_fixme"
+      ],
+      "functions": [
+        "fixme",
+        "it"
+      ],
+      "classes": [],
+      "test_titles": [
+        "api edge case"
+      ],
+      "page_routes": [],
+      "size": 122
+    },
+    {
+      "file": "tests/ui/login.spec.ts",
+      "kind": "spec",
+      "locator_counts": {
+        "getByRole": 0,
+        "getByTestId": 0,
+        "getByLabel": 0,
+        "getByText": 0,
+        "locator": 0,
+        "xpath": 0,
+        "css": 0
+      },
+      "anti_patterns": [
+        "test_skip_only_or_fixme"
+      ],
+      "functions": [
+        "describe",
+        "only",
+        "skip",
+        "step",
+        "test"
+      ],
+      "classes": [],
+      "test_titles": [
+        "Login",
+        "can open login page",
+        "can submit credentials",
+        "shows validation",
+        "not a test step"
+      ],
+      "page_routes": [],
+      "size": 297
+    }
+  ],
+  "dependency_graph": {
+    "direct_import_graph": {
+      ".codex-backups/RTA/tests/ui/old.spec.ts": [],
+      "tests/api/customer.spec.ts": [],
+      "tests/ui/login.spec.ts": []
+    },
+    "reverse_import_sample": {},
+    "unresolved_imports": {},
+    "spec_dependency_chains": {
+      ".codex-backups/RTA/tests/ui/old.spec.ts": [],
+      "tests/api/customer.spec.ts": [],
+      "tests/ui/login.spec.ts": []
+    },
+    "tsconfig_paths": {}
+  },
+  "locator_strategy": {
+    "overall_counts": {
+      "getByRole": 0,
+      "getByTestId": 0,
+      "getByLabel": 0,
+      "getByText": 0,
+      "locator": 0,
+      "xpath": 0,
+      "css": 0
+    },
+    "stable_locator_ratio": 0.0,
+    "brittle_locator_ratio": 0.0,
+    "file_level_locator_map": [
+      {
+        "file": "tests/api/customer.spec.ts",
+        "kind": "spec",
+        "locator_counts": {
+          "getByRole": 0,
+          "getByTestId": 0,
+          "getByLabel": 0,
+          "getByText": 0,
+          "locator": 0,
+          "xpath": 0,
+          "css": 0
+        },
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ]
+      },
+      {
+        "file": "tests/ui/login.spec.ts",
+        "kind": "spec",
+        "locator_counts": {
+          "getByRole": 0,
+          "getByTestId": 0,
+          "getByLabel": 0,
+          "getByText": 0,
+          "locator": 0,
+          "xpath": 0,
+          "css": 0
+        },
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ]
+      }
+    ],
+    "anti_pattern_files": [
+      {
+        "file": "tests/api/customer.spec.ts",
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ]
+      },
+      {
+        "file": "tests/ui/login.spec.ts",
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ]
+      }
+    ],
+    "recommendations": [
+      "Anti-patterns detected: raw waitForTimeout/force:true/test.skip/inline spec locators. Guarded self-healing should avoid adding more of these."
+    ]
+  },
+  "aut_understanding": {
+    "base_url_from_gui": "",
+    "routes_seen_in_tests": [],
+    "external_urls_seen": [],
+    "business_domain_keyword_hints": {
+      "login": 1
+    },
+    "auth_session_hints": {},
+    "api_backend_hints": {},
+    "note": "This is static AUT understanding from tests/config/docs. MCP/headed execution adds runtime page/accessibility evidence after failures."
+  },
+  "framework_family_detection": {
+    "family": "playwright_test",
+    "has_cucumber_js": false,
+    "has_feature_files": false,
+    "has_playwright_specs": true,
+    "has_step_definitions": false,
+    "has_support_world_hooks": false
+  },
+  "reference_framework_profiles_used": {
+    "warning": "NameError: name 'REPO_ROOT' is not defined"
+  },
+  "failed_scope_dependency_chains": {},
+  "architecture_recommendations": [
+    "Page method layer is not clearly visible. AI should avoid large spec patches and suggest extracting reusable methods if repeated steps exist.",
+    "Dedicated pageObjects/locator layer is not clearly visible. Existing locator style must be learned from pages/helpers before patching.",
+    "Before any automatic fix, resolve failed spec dependency chain and patch only the related spec/page/pageObject/helper/testData files."
+  ],
+  "rca_self_healing_policy": {
+    "explain_failed_tests": "Use execution logs, failed inventory, dependency chain, RAG chunks, MCP evidence and framework memory to classify root cause.",
+    "check_failed_element_with_mcp": "Use runtime accessibility/DOM/actionability evidence for the failed locator/action; does not modify files.",
+    "safe_fix_order": [
+      "pageObjects/locator modules",
+      "page methods/BasePage/helpers",
+      "fixtures/testData if evidence proves data issue",
+      "spec file only when no reusable layer exists"
+    ],
+    "human_intervention_required_when": [
+      "safe patch scope is empty",
+      "failure is environment/auth/network/product defect",
+      "assertion drift is functional or numeric",
+      "Codex/Ollama patch confidence is below threshold",
+      "unresolved import graph prevents safe mapping"
+    ]
+  }
+}

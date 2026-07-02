@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "stage": "node_hub_distributed_execution_plan_created",
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "total_tests": 2,
+  "browsers": [
+    "chromium"
+  ],
+  "execution_target_mode": "central_only",
+  "agent_mode": "local_or_central_vm_parallel_browser_shards",
+  "local_parallel_enabled": true,
+  "tests_per_shard": 1,
+  "requested_shard_count": 1,
+  "actual_shard_count": 2,
+  "shard_strategy": "tests_per_local_browser_instance",
+  "worker_workspace_mode": "central_shared_workspace",
+  "central_shared_framework_path": "",
+  "centralize_reports_and_ai_memory": true,
+  "single_consolidated_execution_report": true,
+  "central_ai_heavy_lifting_only": true,
+  "worker_ai_disabled": true,
+  "central_control_enforcement_warnings": [],
+  "source_of_truth": "central_vm_framework_and_ai_memory",
+  "online_agents": [],
+  "available_execution_workers": [
+    {
+      "agent_id": "__MASTER_VM__",
+      "agent_name": "Central-VM-Worker",
+      "hostname": "central-control-plane",
+      "ip_address": "127.0.0.1",
+      "host": "127.0.0.1",
+      "status": "online",
+      "is_master_worker": true,
+      "execution_location": "central_vm"
+    }
+  ],
+  "shards": [
+    {
+      "shard_id": "shard-01",
+      "browser": "chromium",
+      "tests": [
+        "tests/ui/login.spec.ts:3"
+      ],
+      "test_count": 1,
+      "agent_id": "__MASTER_VM__",
+      "agent_name": "Central-VM-Worker",
+      "is_master_worker": true,
+      "worker_execution_location": "central_vm"
+    },
+    {
+      "shard_id": "shard-02",
+      "browser": "chromium",
+      "tests": [
+        "tests/ui/login.spec.ts:4"
+      ],
+      "test_count": 1,
+      "agent_id": "__MASTER_VM__",
+      "agent_name": "Central-VM-Worker",
+      "is_master_worker": true,
+      "worker_execution_location": "central_vm"
+    }
+  ],
+  "message": "Local/VM parallel plan created: 2 executable tests/** script(s) split into 2 browser shard(s) using 1 test(s) per local browser instance. No worker VM/VDI agents are required."
+}

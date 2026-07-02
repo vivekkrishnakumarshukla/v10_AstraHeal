@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "run_id": "run-live-progress-test",
+  "stage": "local_vm_parallel_distributed_execution_in_progress",
+  "framework_path": "/tmp/astra-progress-fw-uqdmvbz1",
+  "plan": {
+    "ok": true,
+    "framework_path": "/tmp/astra-progress-fw-uqdmvbz1",
+    "total_tests": 1,
+    "total_test_cases": 4,
+    "test_case_count_exact": true,
+    "shards": [
+      {
+        "shard_id": "shard-01",
+        "tests": [
+          "tests/a.spec.ts"
+        ],
+        "browser": "chromium"
+      }
+    ],
+    "local_parallel_enabled": true,
+    "execution_target_mode": "central_only"
+  },
+  "shard_results": [],
+  "parallel_rca_events": [],
+  "runtime_test_progress": {
+    "completed": 2,
+    "total": 4,
+    "exact": true,
+    "display": "2/4",
+    "percent": 50,
+    "per_shard": {
+      "shard-01": {
+        "completed": 2,
+        "total": 4,
+        "last_line": "[2/4] [chromium] › tests/a.spec.ts"
+      }
+    }
+  },
+  "message": "Runtime Playwright test progress: 2/4 test case(s) completed."
+}

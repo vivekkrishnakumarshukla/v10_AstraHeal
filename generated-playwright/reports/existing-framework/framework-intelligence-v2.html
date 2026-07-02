@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Framework Intelligence V2</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:24px;background:#f8fafc;color:#0f172a}.card{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:16px;margin:14px 0}pre{white-space:pre-wrap;background:#0f172a;color:#dbeafe;border-radius:10px;padding:14px;overflow:auto}code{background:#e2e8f0;padding:2px 6px;border-radius:6px}</style></head><body>
+<h1>Existing Framework Intelligence V2</h1><p>Framework: <code>/tmp/tmpllz9iz5z</code></p><section class='card'><h2>Architecture</h2><pre>{
+  "directory_model": {
+    "spec_dirs": [
+      "tests",
+      "tests/api",
+      "tests/ui"
+    ],
+    "page_dirs": [],
+    "page_object_dirs": [],
+    "fixture_dirs": [],
+    "test_data_dirs": [],
+    "utility_dirs": []
+  },
+  "pom_compliance": {
+    "score": 50,
+    "grade": "needs_refactor",
+    "rule": "Specs should call reusable page methods; page methods should use pageObjects/locator modules. RCA patches should prefer pageObjects/pages/helpers over specs."
+  },
+  "spec_count": 2,
+  "import_graph_sample": {
+    "tests/api/customer.spec.ts": [],
+    "tests/ui/login.spec.ts": []
+  }
+}</pre></section><section class='card'><h2>Technology Stack</h2><pre>{
+  "package_name": null,
+  "detected_stack": [],
+  "dependency_count": 0,
+  "important_dependencies": {},
+  "config_files": [],
+  "scripts": {}
+}</pre></section><section class='card'><h2>Triggering Flows</h2><pre>{
+  "npm_scripts": {},
+  "ci_workflow_files": [],
+  "sample_test_titles": [
+    "api customer works",
+    "can open login page"
+  ],
+  "hook_counts": {
+    "beforeAll": 0,
+    "beforeEach": 0,
+    "afterEach": 0,
+    "afterAll": 0
+  },
+  "execution_entrypoints": []
+}</pre></section><section class='card'><h2>Normal Flows</h2><pre>{
+  "summary": {},
+  "flow_files_sample": [],
+  "architecture_observation": "Specs should remain thin; page classes should hold business flows; pageObjects/locator modules should hold locator definitions."
+}</pre></section><section class='card'><h2>Backend Connections</h2><pre>{
+  "api_candidate_files": [],
+  "db_candidate_files": [],
+  "detected_endpoint_samples": [],
+  "db_indicators": [],
+  "recommendation": "Validate backend/API health before patching UI scripts. For 401/403/500/empty payloads, classify as auth/data/environment/product issue unless the script wait strategy is wrong."
+}</pre></section><section class='card'><h2>Test Data Validation</h2><pre>{
+  "test_data_file_count": 0,
+  "files": [],
+  "update_strategy": "Only update testData files when RCA evidence proves data drift or missing seed data. Do not change expected business outcomes as data healing."
+}</pre></section><section class='card'><h2>Vdi Vm Vpn Knowledge</h2><pre>{
+  "detected_vdi_vpn_hints": [],
+  "confidence": "not_detected_from_repository",
+  "important_note": "The framework can only infer VDI/VM/VPN knowledge from repository files, env examples, scripts, and docs. If the app runs only on a specific VDI/VPN, add that as project metadata in the GUI so RCA can classify network/auth failures correctly instead of patching tests."
+}</pre></section><section class='card'><h2>Rag Index</h2><pre>{
+  "ok": true,
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "chunk_count": 3,
+  "file_count_indexed": 3,
+  "chunk_store": "/mnt/data/progress_fix_work/.qa-cache/existing-framework/rag/framework-chunks.jsonl",
+  "embedding_strategy": "local deterministic sparse hash embeddings; replaceable with enterprise vector DB/OpenAI/Ollama embeddings",
+  "counts_by_kind": {
+    "spec": 3
+  },
+  "counts_by_tag": {
+    "test": 3
+  },
+  "top_files": [
+    ".codex-backups/RTA/tests/ui/old.spec.ts",
+    "tests/api/customer.spec.ts",
+    "tests/ui/login.spec.ts"
+  ]
+}</pre></section></body></html>

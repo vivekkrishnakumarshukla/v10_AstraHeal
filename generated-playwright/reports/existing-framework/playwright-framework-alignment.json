@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "stage": "playwright_framework_alignment_checked",
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "aligned": false,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "blocker",
+      "title": "package.json missing at resolved framework root",
+      "detail": "Playwright execution needs package.json and npm scripts/dependencies from the actual framework root.",
+      "safe_fix": "Use the auto-detected root or create package.json via approved framework setup before execution."
+    },
+    {
+      "severity": "high",
+      "title": "Playwright dependency not detected",
+      "detail": "@playwright/test or playwright was not found in dependencies/devDependencies.",
+      "safe_fix": "Run npm install for the existing framework or add @playwright/test with approval."
+    },
+    {
+      "severity": "high",
+      "title": "Playwright config not detected",
+      "detail": "No playwright.config.ts/js/mjs/cjs file was found at the framework root.",
+      "safe_fix": "Create a minimal Playwright config with reports/traces/screenshots through approved self-healing."
+    },
+    {
+      "severity": "medium",
+      "title": "Page class folder not detected",
+      "detail": "Specs may be interacting directly with the page instead of calling reusable page methods.",
+      "safe_fix": "Create/use pages/<PageName>.ts and move business actions there during approved fixes."
+    },
+    {
+      "severity": "medium",
+      "title": "PageObject/locator folder not detected",
+      "detail": "Locator definitions may be mixed with page methods or specs.",
+      "safe_fix": "Create/use pageObjects/<PageName>.objects.ts and keep locators separate from test specs."
+    }
+  ],
+  "recommended_actions": [
+    {
+      "priority": 1,
+      "area": "playwright_alignment",
+      "action": "Use the auto-detected root or create package.json via approved framework setup before execution.",
+      "why": "Playwright execution needs package.json and npm scripts/dependencies from the actual framework root.",
+      "severity": "blocker",
+      "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+    },
+    {
+      "priority": 2,
+      "area": "playwright_alignment",
+      "action": "Run npm install for the existing framework or add @playwright/test with approval.",
+      "why": "@playwright/test or playwright was not found in dependencies/devDependencies.",
+      "severity": "high",
+      "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+    },
+    {
+      "priority": 3,
+      "area": "playwright_alignment",
+      "action": "Create a minimal Playwright config with reports/traces/screenshots through approved self-healing.",
+      "why": "No playwright.config.ts/js/mjs/cjs file was found at the framework root.",
+      "severity": "high",
+      "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+    },
+    {
+      "priority": 4,
+      "area": "playwright_alignment",
+      "action": "Create/use pages/<PageName>.ts and move business actions there during approved fixes.",
+      "why": "Specs may be interacting directly with the page instead of calling reusable page methods.",
+      "severity": "medium",
+      "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+    },
+    {
+      "priority": 5,
+      "area": "playwright_alignment",
+      "action": "Create/use pageObjects/<PageName>.objects.ts and keep locators separate from test specs.",
+      "why": "Locator definitions may be mixed with page methods or specs.",
+      "severity": "medium",
+      "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+    }
+  ],
+  "human_understandable_strategy": {
+    "for_humans": [
+      "Understand mode detects Playwright alignment gaps and writes this report; it does not silently rewrite your enterprise framework.",
+      "Fix mode uses this alignment memory plus failed-test evidence to patch only approved files with backup and rollback.",
+      "RCA remains failed-only: passed scripts and unrelated files are not patched."
+    ],
+    "rca_self_healing_order": [
+      "1. Confirm exact failed test and retry history.",
+      "2. Read Playwright console, JSON/html report, trace/video/screenshot paths and worker evidence.",
+      "3. Map failed spec -> imported page -> pageObject/locator/helper/test data using the framework memory.",
+      "4. Classify root cause: locator/DOM, not-interactable, timing, popup/permission, network/cert, data/fixture, assertion/product drift, or framework config.",
+      "5. Patch smallest approved file first: pageObjects -> page methods/BasePage/helpers -> fixture/test data -> spec only if unavoidable.",
+      "6. Rerun failed-only; rollback automatically if validation fails under strict policy."
+    ],
+    "central_vm_rule": "In VM/VDI mode, RCA, source patching, AI memory and consolidated reports stay on the Central VM. Workers execute browsers and return evidence only."
+  },
+  "report_url": "/artifacts/reports/existing-framework/playwright-framework-alignment.html"
+}

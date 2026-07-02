@@ -1,0 +1,518 @@
+{
+  "ok": true,
+  "stage": "existing_framework_understood",
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "base_url": "",
+  "package_manager": "npm",
+  "has_package_json": false,
+  "playwright_config_files": [],
+  "playwright_scripts": {},
+  "total_code_files_seen": 2,
+  "spec_count": 2,
+  "sample_specs": [
+    "tests/api/customer.spec.ts",
+    "tests/ui/login.spec.ts"
+  ],
+  "directory_model": {
+    "spec_dirs": [
+      "tests",
+      "tests/api",
+      "tests/ui"
+    ],
+    "page_dirs": [],
+    "page_object_dirs": [],
+    "fixture_dirs": [],
+    "test_data_dirs": [],
+    "utility_dirs": []
+  },
+  "spec_import_graph_sample": {
+    "tests/api/customer.spec.ts": [],
+    "tests/ui/login.spec.ts": []
+  },
+  "inline_locator_findings_in_specs": [],
+  "pom_compliance": {
+    "score": 50,
+    "grade": "needs_refactor",
+    "rule": "Specs should call reusable page methods; page methods should use pageObjects/locator modules. RCA patches should prefer pageObjects/pages/helpers over specs."
+  },
+  "execution_recommendation": {
+    "default_command": "npx --no-install playwright test <targets> --project=<browser> --workers=1 --reporter=line,json,html",
+    "bypass_testcase_generation": true,
+    "target_scope": "existing framework specs discovered from the provided folder"
+  },
+  "strict_rules": [
+    "Bypass Requirement/Input/Testcase/Generated Playwright phases for this mode.",
+    "Do not copy or overwrite the user's framework into generated-playwright.",
+    "Execute the framework in-place from the provided folder.",
+    "RCA and self-healing must use failed-tests inventory only.",
+    "Patch failed specs and their imported page/pageObject/helper files only.",
+    "Prefer PageObjects first, then page methods/BasePage/helpers; avoid raw locator fixes inside specs.",
+    "Robust RCA uses five signals before patching: DOM diff, trace timing, HAR diff, fixture/seed diff, and cross-run flakiness frequency.",
+    "Assertion updates are blocked unless the assertion drift classifier marks the change as cosmetic and above semantic threshold."
+  ],
+  "playwright_alignment": {
+    "ok": true,
+    "stage": "playwright_framework_alignment_checked",
+    "generated_at": "2026-07-02T12:53:09",
+    "framework_path": "/tmp/tmpllz9iz5z",
+    "aligned": false,
+    "issue_count": 5,
+    "issues": [
+      {
+        "severity": "blocker",
+        "title": "package.json missing at resolved framework root",
+        "detail": "Playwright execution needs package.json and npm scripts/dependencies from the actual framework root.",
+        "safe_fix": "Use the auto-detected root or create package.json via approved framework setup before execution."
+      },
+      {
+        "severity": "high",
+        "title": "Playwright dependency not detected",
+        "detail": "@playwright/test or playwright was not found in dependencies/devDependencies.",
+        "safe_fix": "Run npm install for the existing framework or add @playwright/test with approval."
+      },
+      {
+        "severity": "high",
+        "title": "Playwright config not detected",
+        "detail": "No playwright.config.ts/js/mjs/cjs file was found at the framework root.",
+        "safe_fix": "Create a minimal Playwright config with reports/traces/screenshots through approved self-healing."
+      },
+      {
+        "severity": "medium",
+        "title": "Page class folder not detected",
+        "detail": "Specs may be interacting directly with the page instead of calling reusable page methods.",
+        "safe_fix": "Create/use pages/<PageName>.ts and move business actions there during approved fixes."
+      },
+      {
+        "severity": "medium",
+        "title": "PageObject/locator folder not detected",
+        "detail": "Locator definitions may be mixed with page methods or specs.",
+        "safe_fix": "Create/use pageObjects/<PageName>.objects.ts and keep locators separate from test specs."
+      }
+    ],
+    "recommended_actions": [
+      {
+        "priority": 1,
+        "area": "playwright_alignment",
+        "action": "Use the auto-detected root or create package.json via approved framework setup before execution.",
+        "why": "Playwright execution needs package.json and npm scripts/dependencies from the actual framework root.",
+        "severity": "blocker",
+        "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+      },
+      {
+        "priority": 2,
+        "area": "playwright_alignment",
+        "action": "Run npm install for the existing framework or add @playwright/test with approval.",
+        "why": "@playwright/test or playwright was not found in dependencies/devDependencies.",
+        "severity": "high",
+        "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+      },
+      {
+        "priority": 3,
+        "area": "playwright_alignment",
+        "action": "Create a minimal Playwright config with reports/traces/screenshots through approved self-healing.",
+        "why": "No playwright.config.ts/js/mjs/cjs file was found at the framework root.",
+        "severity": "high",
+        "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+      },
+      {
+        "priority": 4,
+        "area": "playwright_alignment",
+        "action": "Create/use pages/<PageName>.ts and move business actions there during approved fixes.",
+        "why": "Specs may be interacting directly with the page instead of calling reusable page methods.",
+        "severity": "medium",
+        "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+      },
+      {
+        "priority": 5,
+        "area": "playwright_alignment",
+        "action": "Create/use pageObjects/<PageName>.objects.ts and keep locators separate from test specs.",
+        "why": "Locator definitions may be mixed with page methods or specs.",
+        "severity": "medium",
+        "how_to_apply": "Use Fix failed tests safely / AI full-control framework fix so backup, approval, validation and rollback remain active."
+      }
+    ],
+    "human_understandable_strategy": {
+      "for_humans": [
+        "Understand mode detects Playwright alignment gaps and writes this report; it does not silently rewrite your enterprise framework.",
+        "Fix mode uses this alignment memory plus failed-test evidence to patch only approved files with backup and rollback.",
+        "RCA remains failed-only: passed scripts and unrelated files are not patched."
+      ],
+      "rca_self_healing_order": [
+        "1. Confirm exact failed test and retry history.",
+        "2. Read Playwright console, JSON/html report, trace/video/screenshot paths and worker evidence.",
+        "3. Map failed spec -> imported page -> pageObject/locator/helper/test data using the framework memory.",
+        "4. Classify root cause: locator/DOM, not-interactable, timing, popup/permission, network/cert, data/fixture, assertion/product drift, or framework config.",
+        "5. Patch smallest approved file first: pageObjects -> page methods/BasePage/helpers -> fixture/test data -> spec only if unavoidable.",
+        "6. Rerun failed-only; rollback automatically if validation fails under strict policy."
+      ],
+      "central_vm_rule": "In VM/VDI mode, RCA, source patching, AI memory and consolidated reports stay on the Central VM. Workers execute browsers and return evidence only."
+    },
+    "report_url": "/artifacts/reports/existing-framework/playwright-framework-alignment.html"
+  },
+  "agentic_framework_understanding": {
+    "ok": true,
+    "stage": "agentic_multi_agent_framework_understanding_completed",
+    "generated_at": "2026-07-02T12:53:09",
+    "framework_path": "/tmp/tmpllz9iz5z",
+    "agents": {
+      "architecture_agent": "folder/file role mapping and POM layer detection",
+      "code_semantics_agent": "classes/functions/test titles/page routes/import graph",
+      "locator_strategy_agent": "locator style, brittle selectors, anti-patterns",
+      "aut_flow_agent": "AUT routes, business keywords, auth/session/API hints",
+      "safe_patch_scope_agent": "spec dependency chains and allowed patch candidates",
+      "memory_agent": "writes reusable understanding into project memory"
+    },
+    "inventory_summary": {
+      "total_files_scanned": 3,
+      "spec_count": 3,
+      "sample_specs": [
+        ".codex-backups/RTA/tests/ui/old.spec.ts",
+        "tests/api/customer.spec.ts",
+        "tests/ui/login.spec.ts"
+      ]
+    },
+    "folder_role_map": [
+      {
+        "folder": ".codex-backups",
+        "dominant_role": "spec",
+        "file_count": 1,
+        "role_counts": {
+          "spec": 1
+        },
+        "examples": [
+          ".codex-backups/RTA/tests/ui/old.spec.ts"
+        ]
+      },
+      {
+        "folder": "tests",
+        "dominant_role": "spec",
+        "file_count": 2,
+        "role_counts": {
+          "spec": 2
+        },
+        "examples": [
+          "tests/api/customer.spec.ts",
+          "tests/ui/login.spec.ts"
+        ]
+      }
+    ],
+    "file_profiles_sample": [
+      {
+        "file": ".codex-backups/RTA/tests/ui/old.spec.ts",
+        "kind": "spec",
+        "locator_counts": {
+          "getByRole": 0,
+          "getByTestId": 0,
+          "getByLabel": 0,
+          "getByText": 0,
+          "locator": 0,
+          "xpath": 0,
+          "css": 0
+        },
+        "anti_patterns": [],
+        "functions": [
+          "test"
+        ],
+        "classes": [],
+        "test_titles": [
+          "old"
+        ],
+        "page_routes": [],
+        "size": 24
+      },
+      {
+        "file": "tests/api/customer.spec.ts",
+        "kind": "spec",
+        "locator_counts": {
+          "getByRole": 0,
+          "getByTestId": 0,
+          "getByLabel": 0,
+          "getByText": 0,
+          "locator": 0,
+          "xpath": 0,
+          "css": 0
+        },
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ],
+        "functions": [
+          "fixme",
+          "it"
+        ],
+        "classes": [],
+        "test_titles": [
+          "api edge case"
+        ],
+        "page_routes": [],
+        "size": 122
+      },
+      {
+        "file": "tests/ui/login.spec.ts",
+        "kind": "spec",
+        "locator_counts": {
+          "getByRole": 0,
+          "getByTestId": 0,
+          "getByLabel": 0,
+          "getByText": 0,
+          "locator": 0,
+          "xpath": 0,
+          "css": 0
+        },
+        "anti_patterns": [
+          "test_skip_only_or_fixme"
+        ],
+        "functions": [
+          "describe",
+          "only",
+          "skip",
+          "step",
+          "test"
+        ],
+        "classes": [],
+        "test_titles": [
+          "Login",
+          "can open login page",
+          "can submit credentials",
+          "shows validation",
+          "not a test step"
+        ],
+        "page_routes": [],
+        "size": 297
+      }
+    ],
+    "dependency_graph": {
+      "direct_import_graph": {
+        ".codex-backups/RTA/tests/ui/old.spec.ts": [],
+        "tests/api/customer.spec.ts": [],
+        "tests/ui/login.spec.ts": []
+      },
+      "reverse_import_sample": {},
+      "unresolved_imports": {},
+      "spec_dependency_chains": {
+        ".codex-backups/RTA/tests/ui/old.spec.ts": [],
+        "tests/api/customer.spec.ts": [],
+        "tests/ui/login.spec.ts": []
+      },
+      "tsconfig_paths": {}
+    },
+    "locator_strategy": {
+      "overall_counts": {
+        "getByRole": 0,
+        "getByTestId": 0,
+        "getByLabel": 0,
+        "getByText": 0,
+        "locator": 0,
+        "xpath": 0,
+        "css": 0
+      },
+      "stable_locator_ratio": 0.0,
+      "brittle_locator_ratio": 0.0,
+      "file_level_locator_map": [
+        {
+          "file": "tests/api/customer.spec.ts",
+          "kind": "spec",
+          "locator_counts": {
+            "getByRole": 0,
+            "getByTestId": 0,
+            "getByLabel": 0,
+            "getByText": 0,
+            "locator": 0,
+            "xpath": 0,
+            "css": 0
+          },
+          "anti_patterns": [
+            "test_skip_only_or_fixme"
+          ]
+        },
+        {
+          "file": "tests/ui/login.spec.ts",
+          "kind": "spec",
+          "locator_counts": {
+            "getByRole": 0,
+            "getByTestId": 0,
+            "getByLabel": 0,
+            "getByText": 0,
+            "locator": 0,
+            "xpath": 0,
+            "css": 0
+          },
+          "anti_patterns": [
+            "test_skip_only_or_fixme"
+          ]
+        }
+      ],
+      "anti_pattern_files": [
+        {
+          "file": "tests/api/customer.spec.ts",
+          "anti_patterns": [
+            "test_skip_only_or_fixme"
+          ]
+        },
+        {
+          "file": "tests/ui/login.spec.ts",
+          "anti_patterns": [
+            "test_skip_only_or_fixme"
+          ]
+        }
+      ],
+      "recommendations": [
+        "Anti-patterns detected: raw waitForTimeout/force:true/test.skip/inline spec locators. Guarded self-healing should avoid adding more of these."
+      ]
+    },
+    "aut_understanding": {
+      "base_url_from_gui": "",
+      "routes_seen_in_tests": [],
+      "external_urls_seen": [],
+      "business_domain_keyword_hints": {
+        "login": 1
+      },
+      "auth_session_hints": {},
+      "api_backend_hints": {},
+      "note": "This is static AUT understanding from tests/config/docs. MCP/headed execution adds runtime page/accessibility evidence after failures."
+    },
+    "framework_family_detection": {
+      "family": "playwright_test",
+      "has_cucumber_js": false,
+      "has_feature_files": false,
+      "has_playwright_specs": true,
+      "has_step_definitions": false,
+      "has_support_world_hooks": false
+    },
+    "reference_framework_profiles_used": {
+      "warning": "NameError: name 'REPO_ROOT' is not defined"
+    },
+    "failed_scope_dependency_chains": {},
+    "architecture_recommendations": [
+      "Page method layer is not clearly visible. AI should avoid large spec patches and suggest extracting reusable methods if repeated steps exist.",
+      "Dedicated pageObjects/locator layer is not clearly visible. Existing locator style must be learned from pages/helpers before patching.",
+      "Before any automatic fix, resolve failed spec dependency chain and patch only the related spec/page/pageObject/helper/testData files."
+    ],
+    "rca_self_healing_policy": {
+      "explain_failed_tests": "Use execution logs, failed inventory, dependency chain, RAG chunks, MCP evidence and framework memory to classify root cause.",
+      "check_failed_element_with_mcp": "Use runtime accessibility/DOM/actionability evidence for the failed locator/action; does not modify files.",
+      "safe_fix_order": [
+        "pageObjects/locator modules",
+        "page methods/BasePage/helpers",
+        "fixtures/testData if evidence proves data issue",
+        "spec file only when no reusable layer exists"
+      ],
+      "human_intervention_required_when": [
+        "safe patch scope is empty",
+        "failure is environment/auth/network/product defect",
+        "assertion drift is functional or numeric",
+        "Codex/Ollama patch confidence is below threshold",
+        "unresolved import graph prevents safe mapping"
+      ]
+    }
+  },
+  "agentic_framework_understanding_url": "/artifacts/reports/existing-framework/agentic-framework-understanding.html",
+  "ai_understanding": {
+    "used": false,
+    "provider": "deterministic",
+    "message": "Deterministic static framework understanding used. Select Codex/Ollama for extra narrative guidance."
+  },
+  "framework_intelligence_v2": {
+    "ok": true,
+    "stage": "framework_intelligence_v2_completed",
+    "generated_at": "2026-07-02T12:53:09",
+    "framework_path": "/tmp/tmpllz9iz5z",
+    "base_url": "",
+    "architecture": {
+      "directory_model": {
+        "spec_dirs": [
+          "tests",
+          "tests/api",
+          "tests/ui"
+        ],
+        "page_dirs": [],
+        "page_object_dirs": [],
+        "fixture_dirs": [],
+        "test_data_dirs": [],
+        "utility_dirs": []
+      },
+      "pom_compliance": {
+        "score": 50,
+        "grade": "needs_refactor",
+        "rule": "Specs should call reusable page methods; page methods should use pageObjects/locator modules. RCA patches should prefer pageObjects/pages/helpers over specs."
+      },
+      "spec_count": 2,
+      "import_graph_sample": {
+        "tests/api/customer.spec.ts": [],
+        "tests/ui/login.spec.ts": []
+      }
+    },
+    "technology_stack": {
+      "package_name": null,
+      "detected_stack": [],
+      "dependency_count": 0,
+      "important_dependencies": {},
+      "config_files": [],
+      "scripts": {}
+    },
+    "triggering_flows": {
+      "npm_scripts": {},
+      "ci_workflow_files": [],
+      "sample_test_titles": [
+        "api customer works",
+        "can open login page"
+      ],
+      "hook_counts": {
+        "beforeAll": 0,
+        "beforeEach": 0,
+        "afterEach": 0,
+        "afterAll": 0
+      },
+      "execution_entrypoints": []
+    },
+    "normal_flows": {
+      "summary": {},
+      "flow_files_sample": [],
+      "architecture_observation": "Specs should remain thin; page classes should hold business flows; pageObjects/locator modules should hold locator definitions."
+    },
+    "backend_connections": {
+      "api_candidate_files": [],
+      "db_candidate_files": [],
+      "detected_endpoint_samples": [],
+      "db_indicators": [],
+      "recommendation": "Validate backend/API health before patching UI scripts. For 401/403/500/empty payloads, classify as auth/data/environment/product issue unless the script wait strategy is wrong."
+    },
+    "test_data_validation": {
+      "test_data_file_count": 0,
+      "files": [],
+      "update_strategy": "Only update testData files when RCA evidence proves data drift or missing seed data. Do not change expected business outcomes as data healing."
+    },
+    "vdi_vm_vpn_knowledge": {
+      "detected_vdi_vpn_hints": [],
+      "confidence": "not_detected_from_repository",
+      "important_note": "The framework can only infer VDI/VM/VPN knowledge from repository files, env examples, scripts, and docs. If the app runs only on a specific VDI/VPN, add that as project metadata in the GUI so RCA can classify network/auth failures correctly instead of patching tests."
+    },
+    "rag_index": {
+      "ok": true,
+      "generated_at": "2026-07-02T12:53:09",
+      "framework_path": "/tmp/tmpllz9iz5z",
+      "chunk_count": 3,
+      "file_count_indexed": 3,
+      "chunk_store": "/mnt/data/progress_fix_work/.qa-cache/existing-framework/rag/framework-chunks.jsonl",
+      "embedding_strategy": "local deterministic sparse hash embeddings; replaceable with enterprise vector DB/OpenAI/Ollama embeddings",
+      "counts_by_kind": {
+        "spec": 3
+      },
+      "counts_by_tag": {
+        "test": 3
+      },
+      "top_files": [
+        ".codex-backups/RTA/tests/ui/old.spec.ts",
+        "tests/api/customer.spec.ts",
+        "tests/ui/login.spec.ts"
+      ]
+    },
+    "operating_rules": [
+      "Use RAG chunks to retrieve only relevant page/spec/pageObject/helper context before calling Codex/Ollama.",
+      "Do not generate duplicate locators or methods when an existing reusable layer is indexed.",
+      "Validate API/DB/test data/environment signals before classifying a failure as a script issue.",
+      "RCA output must be plain English for humans plus structured JSON for automation.",
+      "Use auditable reasoning summaries, not hidden chain-of-thought transcripts."
+    ]
+  }
+}

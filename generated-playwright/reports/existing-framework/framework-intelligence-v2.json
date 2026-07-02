@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "stage": "framework_intelligence_v2_completed",
+  "generated_at": "2026-07-02T12:53:09",
+  "framework_path": "/tmp/tmpllz9iz5z",
+  "base_url": "",
+  "architecture": {
+    "directory_model": {
+      "spec_dirs": [
+        "tests",
+        "tests/api",
+        "tests/ui"
+      ],
+      "page_dirs": [],
+      "page_object_dirs": [],
+      "fixture_dirs": [],
+      "test_data_dirs": [],
+      "utility_dirs": []
+    },
+    "pom_compliance": {
+      "score": 50,
+      "grade": "needs_refactor",
+      "rule": "Specs should call reusable page methods; page methods should use pageObjects/locator modules. RCA patches should prefer pageObjects/pages/helpers over specs."
+    },
+    "spec_count": 2,
+    "import_graph_sample": {
+      "tests/api/customer.spec.ts": [],
+      "tests/ui/login.spec.ts": []
+    }
+  },
+  "technology_stack": {
+    "package_name": null,
+    "detected_stack": [],
+    "dependency_count": 0,
+    "important_dependencies": {},
+    "config_files": [],
+    "scripts": {}
+  },
+  "triggering_flows": {
+    "npm_scripts": {},
+    "ci_workflow_files": [],
+    "sample_test_titles": [
+      "api customer works",
+      "can open login page"
+    ],
+    "hook_counts": {
+      "beforeAll": 0,
+      "beforeEach": 0,
+      "afterEach": 0,
+      "afterAll": 0
+    },
+    "execution_entrypoints": []
+  },
+  "normal_flows": {
+    "summary": {},
+    "flow_files_sample": [],
+    "architecture_observation": "Specs should remain thin; page classes should hold business flows; pageObjects/locator modules should hold locator definitions."
+  },
+  "backend_connections": {
+    "api_candidate_files": [],
+    "db_candidate_files": [],
+    "detected_endpoint_samples": [],
+    "db_indicators": [],
+    "recommendation": "Validate backend/API health before patching UI scripts. For 401/403/500/empty payloads, classify as auth/data/environment/product issue unless the script wait strategy is wrong."
+  },
+  "test_data_validation": {
+    "test_data_file_count": 0,
+    "files": [],
+    "update_strategy": "Only update testData files when RCA evidence proves data drift or missing seed data. Do not change expected business outcomes as data healing."
+  },
+  "vdi_vm_vpn_knowledge": {
+    "detected_vdi_vpn_hints": [],
+    "confidence": "not_detected_from_repository",
+    "important_note": "The framework can only infer VDI/VM/VPN knowledge from repository files, env examples, scripts, and docs. If the app runs only on a specific VDI/VPN, add that as project metadata in the GUI so RCA can classify network/auth failures correctly instead of patching tests."
+  },
+  "rag_index": {
+    "ok": true,
+    "generated_at": "2026-07-02T12:53:09",
+    "framework_path": "/tmp/tmpllz9iz5z",
+    "chunk_count": 3,
+    "file_count_indexed": 3,
+    "chunk_store": "/mnt/data/progress_fix_work/.qa-cache/existing-framework/rag/framework-chunks.jsonl",
+    "embedding_strategy": "local deterministic sparse hash embeddings; replaceable with enterprise vector DB/OpenAI/Ollama embeddings",
+    "counts_by_kind": {
+      "spec": 3
+    },
+    "counts_by_tag": {
+      "test": 3
+    },
+    "top_files": [
+      ".codex-backups/RTA/tests/ui/old.spec.ts",
+      "tests/api/customer.spec.ts",
+      "tests/ui/login.spec.ts"
+    ]
+  },
+  "operating_rules": [
+    "Use RAG chunks to retrieve only relevant page/spec/pageObject/helper context before calling Codex/Ollama.",
+    "Do not generate duplicate locators or methods when an existing reusable layer is indexed.",
+    "Validate API/DB/test data/environment signals before classifying a failure as a script issue.",
+    "RCA output must be plain English for humans plus structured JSON for automation.",
+    "Use auditable reasoning summaries, not hidden chain-of-thought transcripts."
+  ]
+}
